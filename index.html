@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Eve">
+<meta name="theme-color" content="#0b0b0c"><meta name="color-scheme" content="dark">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<title>Eve — Shot Process</title>
+<style>
+:root{--bg:#0b0b0c;--card:#1c1c1e;--card2:#242427;--tx:#fff;--tx2:#a0a0a6;--tx3:#6b6b70;--line:#2f2f33;--ok:#8fd19e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(104px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer;touch-action:manipulation}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--tx2);font-weight:600}
+.h1{font-size:22px;font-weight:700}
+.tools{display:flex;gap:8px}
+.pill{white-space:nowrap;background:var(--card2);color:var(--tx);border-radius:999px;padding:10px 14px;font-size:15px;font-weight:600;min-height:44px}
+.pill.on{background:#fff;color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
+.chip{width:42px;height:42px;border-radius:50%;background:var(--card);color:var(--tx2);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center}
+.chip.wide{width:auto;border-radius:999px;padding:0 14px;font-size:14px}
+.chip.cur{background:#fff;color:#000}
+.chip.full{color:var(--ok)}
+.phase .pn{font-size:13px;color:var(--tx2);font-weight:600}
+.phase .pt{font-size:28px;font-weight:800;line-height:1.1;margin:2px 0 8px}
+.prog{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .25s}
+.pc{font-size:15px;font-weight:700;min-width:64px;text-align:right}
+.all{font-size:12px;color:var(--tx3);margin-top:4px}
+.list{padding-top:6px}
+.step{margin:22px 4px 8px}
+.sn{font-size:12px;letter-spacing:.12em;color:var(--tx2);font-weight:700}
+.st{font-size:22px;font-weight:700;line-height:1.2;margin-top:2px}
+.sp{font-size:15px;color:var(--tx2);line-height:1.4;margin-top:4px}
+.card{display:flex;gap:14px;align-items:flex-start;width:100%;background:var(--card);border-radius:20px;padding:16px;margin:10px 0;min-height:72px;border:1px solid transparent}
+.item .badge{flex:none;width:38px;height:38px;border-radius:50%;background:var(--card2);color:var(--tx);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.badge.ring{background:transparent;border:2px solid var(--tx3);color:var(--tx3)}
+.txt{flex:1;min-width:0}
+.body{font-size:20px;line-height:1.3;font-weight:500}
+.ttl{font-size:20px;line-height:1.25;font-weight:700}
+.det{font-size:17px;line-height:1.35;color:var(--tx2);margin-top:4px}
+.det b{color:var(--tx)}
+.tag{font-size:12px;letter-spacing:.12em;color:var(--tx2);font-weight:700;margin-bottom:3px}
+.src{font-size:12px;color:var(--tx3);margin-top:6px}
+.item.next{border-color:#fff6}
+.item.done{background:#131315}
+.item.done .body,.item.done .ttl{color:var(--tx3);text-decoration:line-through;text-decoration-color:#555}
+.item.done .det,.item.done .tag{color:#4c4c50}
+.item.done .badge{background:#223a2a;color:var(--ok)}
+.item.chk{background:var(--card2)}
+.item.opt{opacity:.95}
+.cue{margin:6px 4px 10px;padding:10px 14px;border-left:3px solid var(--tx3);font-size:16px;line-height:1.4;color:var(--tx2)}
+.cue b{color:var(--tx)}
+.info{margin:10px 4px;font-size:17px;line-height:1.4;color:var(--tx2)}
+.info.ok{color:var(--ok);text-align:center;padding:20px}
+.pick{margin-top:24px}
+.q{font-size:24px;font-weight:800;margin:0 4px 2px}
+.sub{font-size:15px;color:var(--tx2);margin:2px 4px 8px;line-height:1.4}
+.banner{display:flex;align-items:center;gap:12px;margin:8px 0;background:var(--card);border-radius:20px;padding:12px 14px}
+.bk{width:38px;height:38px;border-radius:50%;background:#fff;color:#000;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bl{flex:1;font-size:22px;font-weight:800}
+.cmp{margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.big{width:100%;min-height:64px;border-radius:20px;background:var(--card2);font-size:18px;font-weight:700;text-align:center;padding:12px;margin:6px 0}
+.big.sel,.big.pri{background:#fff;color:#000}
+.big.ghost{background:transparent;border:1px solid var(--line);color:var(--tx2);margin-top:18px}
+.two .big{margin:0}
+.card.log{flex-direction:column;gap:10px;align-items:stretch}
+.fld{display:block}.fld span{display:block;font-size:13px;color:var(--tx2);font-weight:600;margin-bottom:4px}
+input,textarea{width:100%;font:inherit;font-size:18px;color:var(--tx);background:#0f0f10;border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-height:50px}
+input:focus,textarea:focus{outline:2px solid #fff6;border-color:transparent}
+.les{margin-top:4px;font-size:14px;color:var(--tx2)}.le{padding:4px 0}.le b{color:var(--tx)}
+.card.ref{display:block;min-height:0}
+.end{margin-top:26px}
+.bar-b{position:fixed;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(transparent,var(--bg) 22%);padding:18px 12px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;max-width:640px;margin:0 auto}
+.bb{flex:1;min-height:60px;border-radius:20px;background:var(--card2);font-size:17px;font-weight:700;text-align:center;padding:8px;line-height:1.15;border:1px solid #333}
+.bb.pri{flex:2;background:#fff;color:#000;border-color:#fff}
+.bb:disabled{opacity:.35}
+.pulse{box-shadow:0 0 0 3px #fff4}
+.drawer{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;max-width:640px;margin:0 auto}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow:auto;padding:10px 14px calc(30px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.src2{font-size:12px;color:var(--tx3);margin:24px 4px 0;line-height:1.4}
+
+</style></head><body><div id="app"></div>
+<script>
+// Source: Eve_Shooter_Checklist.pdf / Eve_Shot_Process_4x6.pdf (built on The Cadre Shooter's Checklist, Phillip Velayo).
+const SRC = "The Cadre Shooter’s Checklist — Phillip Velayo, Foundation / Prone (thecadretraining.com)";
+// item: string | [title, detail]
+const PHASES = [
+  { id: "setup", name: "Session setup", tag: "Once per session", once: true,
+    steps: [{ n: "", title: "Rifle setup pre-check",
+      purpose: "Most prone problems are rifle problems wearing a position costume. Confirm the rifle fits you before you diagnose your body. Complete this once, record the settings, and use them every time.",
+      items: [
+        ["Length of pull", "Set so you can run the bolt efficiently with the elbow staying on the ground, and the wrist is comfortable with the firing hand on the grip."],
+        ["Eye relief", "Full field of view with the head in a neutral, relaxed position. Do not chase the scope with your neck."],
+        ["Comb / cheek riser height", "The cheek rest is the resting point. The jaw weld is the reference point. Set the height so the eye lands centered behind the tube with no shadow and no crescent."],
+        ["Torque settings", "Every fastener on the rifle torqued to spec. Confirm the muzzle device is secure and not loose."],
+        ["Bipod height", "Set for the terrain and the target angle, not for a flat, level range."],
+        ["Rear support", "Correct bag for the stock. It fills the negative space under the buttstock; it does not prop the rifle up."],
+        ["Zero confirmed", "Verified at a known distance, in a known condition, with the ammunition you are shooting today."],
+        ["Data on hand", "DOPE card, solver, and atmospherics current and accessible from the position."]
+      ] }] },
+  { id: "emplace", name: "Emplace rifle", tag: "Steps 1–2",
+    steps: [
+      { n: "1", title: "Identify the target", purpose: "Know what you are shooting before you build anything.",
+        items: [
+          "Locate the target and confirm it is the correct one. Confirm the aiming point on it, not just the target itself.",
+          "Establish range and target dimensions.",
+          "Note the direction to the target. The position gets built toward it, not corrected toward it later.",
+          "Identify what will tell you the shot landed: steel, trace, splash, dust, or vegetation."],
+        check: "You can point at the target with your hand before the rifle ever comes down." },
+      { n: "2", title: "Ground your rifle", purpose: "The rifle sets the angle. The body builds to the rifle.",
+        items: [
+          "Deploy the bipod and set leg height for the terrain and the angle to the target.",
+          "Ground the rifle pointed at the target so the bore establishes the line of the position.",
+          "Set the rear bag under the buttstock so the rifle is supported front and rear before you get behind it.",
+          "Confirm the scope is level and the objective is clear of grass, brush, and berm."],
+        check: "The rifle holds the aim on its own before you touch it." }] },
+  { id: "build", name: "Build position", tag: "Steps 3–4",
+    steps: [
+      { n: "3", title: "Build and refine body position", purpose: "Connect to the rifle without moving the rifle.",
+        items: [
+          "Enter from a modified push-up and bridge over the rifle so you lower into the position, rather than dragging the rifle into you.",
+          "Get the hips and legs flat to the ground. Spine behind the bore where the terrain allows it.",
+          "Set the rifle-to-shoulder connection high and medial, into the pocket close to the sternum — not out on the shoulder, and not on the arm.",
+          "Decide on your pressure and commit to it. Take the slack out of the bipod legs and load the rifle into the target. Different load produces a different point of aim and point of impact, so pick one pressure, repeat it on every shot, and record it.",
+          "Place the elbows to support the structure, roughly under the rifle. Wide enough to be stable, consistent enough to be repeatable.",
+          "Set the head. The cheek rest is where the head rests. The jaw weld is the reference point you return to on every shot. If the jaw weld moves, the eye moves, and the position is no longer the same position.",
+          "Support hand maintains contact with the buttstock and manages the rear bag, filling the negative space between the stock and the ground."],
+        cues: [["Phil, Ep 020", "Square up first, and get the stock “high in the medial, as medial as you can.”"],
+               ["John, Ep 020", "A good positive rifle-to-shoulder connection, and a little rearward pull into the shoulder."]],
+        check: "You can relax every muscle and the position holds itself, and the jaw weld lands in the same place every time you rebuild it." },
+      { n: "4", title: "Aiming process", purpose: "Take the eye and the muscles out of the equation.",
+        items: [
+          ["Sight alignment", "Correct eye relief, full field of view, no shadow in the tube."],
+          ["Sight picture", "Reticle on the intended aiming point, not near it."],
+          ["Natural point of aim", "Relax, run a full breath cycle, and see where the reticle settles on the exhale. If it settles off target, move the body, not the rifle."],
+          "Recheck natural point of aim after every change you make to the position."],
+        cues: [["Solo, Ep 020", "Don’t be overpowered on magnification. Too much zoom tunnel-visions you, and you won’t see your own impacts. Keep enough field of view to catch steel, trace, or splash."]],
+        check: "On the exhale, the reticle returns to the aiming point without any input from you." }] },
+  { id: "package", name: "Target package", tag: "Step 5",
+    steps: [
+      { n: "5", title: "Confirm your target package", purpose: "Commit to a solution before the finger moves.",
+        items: [
+          ["Range", "Confirm range to target."],
+          ["Cant", "Check the cant of the rifle. Confirm the level before you commit to the solution. Cant at distance moves the impact laterally and will read like a bad wind call."],
+          ["Elevation", "Confirm elevation, dialed or held, and verify the turret or the reticle matches the number you intend to use."],
+          ["Wind and hold", "Confirm the wind call and the hold that goes with it."],
+          ["Target and aiming point", "Confirm the correct target and the correct aiming point on it, one last time."]],
+        check: "You can state your full solution out loud before you press." }] },
+  { id: "fire", name: "Fire", tag: "Step 6",
+    steps: [
+      { n: "6", title: "Firing sequence", purpose: "Break the shot without disturbing the position. One pause, five pieces, same order, every time.",
+        items: [
+          ["Respiratory pause", "Fire at the natural respiratory pause. The bottom of the exhale is the most consistent part of your breathing cycle, which makes it the most repeatable place to break the shot. Do not hold your breath and do not force the pause."],
+          ["Prep", "Take up the slack and get to the wall."],
+          ["Placement", "Finger on the trigger where it belongs, moving straight to the rear."],
+          ["Pad", "Contact on the pad of the finger. No side pressure on the trigger, and no side pressure on the stock."],
+          ["Press", "Smooth and continuous, with no acceleration at the break."],
+          ["Pin", "Hold the trigger to the rear through recoil. Do not release it early."]],
+        check: "The break surprises your timing but never your position." }] },
+  { id: "follow", name: "Follow-through & call", tag: "Steps 7–8", branch: true,
+    steps: [
+      { n: "7", title: "Follow through and recovery", purpose: "Stay in the gun so the rifle can tell you what happened.",
+        items: [
+          "Trigger stays pinned to the rear.",
+          "Cheek stays on the stock, eye stays behind the scope, head does not lift. Keep your face on the gun.",
+          "Let the rifle recoil and return. Do not fight it, and do not chase it.",
+          "Drive the reticle back to the aiming point as fast as the position allows."],
+        cues: [["Phil, Ep 020", "Once you are connected and square, the reticle should move straight up and straight down under recoil. If it jumps at an angle, you are inducing an angle into the system."]],
+        check: "You see the reticle settle back onto the target under recoil, not after it." },
+      { n: "8", title: "Observe and interpret", purpose: "Convert the shot into information.",
+        items: [
+          ["Call the shot", "Call the shot before you see the impact. Where was the reticle at the break?"],
+          ["Observe the impact", "Steel, trace, splash, dust, or vegetation."],
+          ["Account for lag time", "At distance the bullet is still in flight while you are recovering. Recovery has to be complete before the impact arrives, or the information is gone."]] }] },
+  { id: "correct", name: "Correct & log", tag: "Steps 8–10", dynamic: true,
+    steps: [
+      { n: "9", title: "Bolt manipulation", purpose: "Reload without rebuilding. Two methods, both run the same way every time.",
+        items: [
+          "Run the bolt with the hand, not with the shoulder. The head stays down and the position does not shift.",
+          ["Six count", "Positive grab of the bolt handle. The hand takes full purchase before the cycle begins."],
+          ["Five count sweep", "Use thumb leverage to sweep the bolt handle up. The manipulation is driven from the wrist."],
+          "Keep the reticle on the target through the entire cycle. If the reticle leaves the target, the manipulation was too aggressive.",
+          "Return the rifle to battery and reestablish the shoulder connection if anything moved."],
+        check: "The reticle is still on the aiming point when the bolt closes." },
+      { n: "10", title: "Repeat", purpose: "The sequence is the standard. The shot is only the result.",
+        items: [
+          "Recheck natural point of aim after every bolt cycle and every target change.",
+          "Apply the correction you earned in Step 8, not the one you guessed at.",
+          "Run the sequence in the same order every time. Under pressure you do not rise to the occasion — you fall to the level of your process."],
+        check: "The tenth shot is built exactly the same way as the first." }] }
+];
+
+const FAULTS = [
+  ["Reticle drifts off target at rest", "Not on natural point of aim. Muscle is holding the rifle on target.", "Relax completely, note where the reticle settles, then move the body to the reticle. Rebuild if the shift is large."],
+  ["Shadow or crescent in the scope", "Eye relief or comb height is wrong for your build, or the head is craning to find the tube.", "Fix length of pull and cheek riser before anything else, then rebuild the position from Step 2."],
+  ["Rifle jumps left or right in recoil", "Too much face pressure on the back of the rifle.", "Adjust the downward pressure you apply with your face until the rifle tracks straight back."],
+  ["Cannot see impacts at distance", "Recovery is slower than the bullet’s time of flight, or the head lifts at the break.", "Pin the trigger, keep the cheek down, and drive the reticle back. Time the recovery in dry fire. (Also drop magnification if the FOV is gone.)"],
+  ["Position hurts after two minutes", "Rifle setup, not body position. Usually length of pull or bipod height for the terrain.", "Return to the pre-check. Correct the rifle before you accept the discomfort as normal."],
+  ["Vertical stringing on target", "Improper rifle-to-shoulder connection. The stock is dipping underneath during the shot.", "Keep a high rifle-to-shoulder connection, confirm bipod height is correct, and do not chase the rear bag with the buttstock."],
+  ["Reticle leaves the target on the bolt", "Cycling with the shoulder or the whole upper body instead of the hand.", "Isolate the arm. Keep the cheek welded and the eye behind the scope through the full cycle."],
+  ["Group shifts between strings", "Bipod load changed. Different pressure into the legs produces a different point of impact.", "Pick one pressure, take the slack out the same way every time, and record it with your settings."],
+  ["Good position, shots still off", "The position is honest. The error is in the target package.", "Go back to Step 5. Verify range, elevation, wind call, and that the turret matches the intended number."]
+];
+const F = (i) => FAULTS[i];
+
+const TRIANGLE = [
+  ["Comfort & sustainability", "Time in position", "A position you cannot hold is a position you cannot shoot from. If you are fighting the rifle or the ground, your attention is on your body instead of the shot. Build something you could stay in for ten minutes without changing anything."],
+  ["Stability", "Reticle movement", "Judged by the reticle, not by how the position feels. Watch what the reticle does at rest and through a full breath cycle. Movement inside your target area is acceptable. Movement outside it is not."],
+  ["Recoil management", "Reticle return", "The purpose is accountability. If the rifle takes you off target, you lose the impact — and the impact was the information you came for. The rifle should track straight back, and the reticle should return to where it started."]
+];
+const DRY = [
+  ["Block one", "5 reps, build only", "Steps 1 through 4. Break the position down fully between each rep. Note how long a correct build takes you, and confirm natural point of aim on every one."],
+  ["Block two", "5 reps, add the press", "Steps 1 through 7. Add the five-piece trigger process and follow through. Watch what the reticle does at the break and call it out loud every time."],
+  ["Block three", "10 reps, full sequence", "Steps 1 through 10. Call the reticle position on every break, then run the bolt without letting the reticle leave the target. Recheck natural point of aim each cycle."]
+];
+const DRY_NOTE = "Confirm the rifle is clear and the area behind your target is safe before you start. Reset completely between repetitions. Standing up and rebuilding is the repetition. Simply re-shouldering the rifle is not.";
+const DRY_STD = "The reticle stays inside the target area from press through bolt close on eight of ten repetitions in Block Three.";
+const SETTINGS = ["Length of pull", "Comb / cheek riser height", "Eye relief", "Bipod leg setting", "Bipod load / pressure", "Rear bag used", "Zero distance", "Ammunition / lot", "Muzzle velocity", "Station pressure / temp", "Build time, Steps 1 to 4"];
+const RIFLE = "6.5 Creedmoor · ARC Coup De Grace action · Xylo chassis · PVA 24\" barrel · TriggerTech 1.5 lb · MDT GRND POD bipod · Telson Target Master Victory 5-32 FFP mil · Hornady 4DOF · Kestrel";
+
+// Post-shot branches (Step 8 call vs. impact + fault table). Wording of the glue lines is ours; the rest is from the checklist.
+const OUTS = [
+  { id: "hit", k: "H", label: "Hit", sub: "Impact on the target", lead: "Impact on target. Compare where it landed to where you called the shot." },
+  { id: "splash", k: "S", label: "Splash", sub: "You saw the splash", lead: "Splash marked the impact. Compare where it appeared to where you called the shot. Keep enough field of view to catch it (Solo, Ep 020)." },
+  { id: "trace", k: "T", label: "Trace", sub: "You saw the trace", lead: "Trace marked the shot. Compare it to where you called the shot. Keep enough field of view to catch it (Solo, Ep 020)." },
+  { id: "miss", k: "M", label: "Miss / no-see", sub: "Did not see the impact", lead: "No impact seen, so there is no earned correction yet — don’t guess one (Step 10). Work the recovery first." }
+];
+const MATCH_ITEMS = [
+  ["Go back to Step 5", "Verify range, elevation, wind call, and that the turret matches the intended number.", "Fault table · Good position, shots still off"],
+  ["Check the cant", "Cant at distance moves the impact laterally and will read like a bad wind call.", "Step 5"],
+  ["Apply the correction you earned in Step 8", "Not the one you guessed at.", "Step 10"]
+];
+const NOMATCH_FAULTS = [0, 2, 5, 7];
+const MISS_ITEMS = [
+  ["Pin the trigger, cheek down", "Keep the trigger to the rear and your face on the gun. Don’t let the head lift at the break.", "Fault table · Cannot see impacts at distance"],
+  ["Drive the reticle back", "Recovery is slower than the bullet’s time of flight, or the head lifts at the break. Time the recovery in dry fire.", "Fault table · Cannot see impacts at distance"],
+  ["Drop magnification if the FOV is gone", "Keep enough field of view to catch steel, trace, or splash.", "4×6 card · Solo, Ep 020"],
+  ["Recheck natural point of aim", "After the bolt cycle, before the next shot.", "Step 10"]
+];
+
+const KEY = "eve-checklist-v1";
+const $app = document.getElementById("app");
+let storageOK = true;
+const blank = () => ({ v: 1, phase: 0, hide: false, checked: {}, branch: null, match: null, hist: [], log: [], draft: { range: "", hold: "", impact: "", note: "" }, logged: false, settings: {}, notes: "", shot: 1 });
+let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) { storageOK = false; }
+let UI = { drawer: null, tab: "faults", confirmNew: false, scrollTo: null };
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; } }
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+// ---- build the list of blocks for a phase ----
+function mk(id, it, extra) {
+  const o = Array.isArray(it) ? { t: it[0], d: it[1] } : { t: it };
+  return Object.assign({ type: "item", id, opt: false }, o, extra || {});
+}
+function stepsFor(pi) {
+  const ph = PHASES[pi]; const out = [];
+  const addStep = (st, si, pre) => {
+    const blocks = [];
+    st.items.forEach((it, ii) => blocks.push(mk(ph.id + "." + si + "." + ii, it)));
+    (st.cues || []).forEach((c) => blocks.push({ type: "cue", who: c[0], t: c[1] }));
+    if (st.check) blocks.push({ type: "item", id: ph.id + "." + si + ".chk", check: true, t: st.check });
+    out.push({ head: { n: st.n, title: st.title, purpose: st.purpose }, blocks: blocks });
+  };
+  if (ph.id !== "correct") { ph.steps.forEach((st, si) => addStep(st, si)); return out; }
+  // Correct & log: dynamic
+  const o = OUTS.find((x) => x.id === S.branch);
+  const a = []; 
+  if (!o) { a.push({ type: "pick" }); }
+  else {
+    a.push({ type: "banner", o: o });
+    a.push({ type: "info", t: o.lead });
+    if (o.id === "miss") {
+      MISS_ITEMS.forEach((m, i) => a.push(mk("c.miss." + i, [m[0], m[1]], { src: m[2] })));
+      a.push({ type: "fault", i: 3 });
+    } else {
+      a.push({ type: "compare" });
+      if (S.match === "match") {
+        a.push({ type: "info", t: "Call matches impact: the position was honest and the error is in the solution." });
+        MATCH_ITEMS.forEach((m, i) => a.push(mk("c.m." + i, [m[0], m[1]], { src: m[2] })));
+      } else if (S.match === "no") {
+        a.push({ type: "info", t: "Call does not match impact: the error is in the position or the press." });
+        NOMATCH_FAULTS.forEach((fi) => a.push({ type: "fault", i: fi }));
+        a.push(mk("c.n.npa", ["Recheck natural point of aim", "After every change you make to the position."], { src: "Step 4" }));
+      }
+    }
+    a.push({ type: "item", id: "c.chk8", check: true, t: "You can say where the shot went and why before you make a correction." });
+  }
+  out.push({ head: { n: "8", title: "Observe and interpret — what did the shot tell you?", purpose: o ? "Compare the call to the impact. If they match, the position was honest and the error is in the solution. If they do not match, the error is in the position or the press." : "" }, blocks: a });
+  if (o) out.push({ head: { n: "", title: "Quick log", purpose: "" }, blocks: [{ type: "log" }] });
+  ph.steps.forEach((st, si) => addStep(st, si + 10));
+  out.push({ head: null, blocks: [{ type: "nextshot" }] });
+  return out;
+}
+function isCounted(b) { return b.type === "item" && !b.opt; }
+function counts(pi) {
+  let done = 0, total = 0, next = null;
+  stepsFor(pi).forEach((s) => s.blocks.forEach((b) => {
+    if (b.type === "fault" || isCounted(b)) {
+      if (isCounted(b)) { total++; if (S.checked[b.id]) done++; else if (!next) next = b.id; }
+    }
+  }));
+  const ph = PHASES[pi];
+  if (ph.branch) { total++; if (S.branch) done++; else if (!next) next = "pick"; }
+  return { done, total, next };
+}
+// ---- actions ----
+function snap() { S.hist.push({ checked: Object.assign({}, S.checked), branch: S.branch, match: S.match, phase: S.phase, logged: S.logged }); if (S.hist.length > 40) S.hist.shift(); }
+function toggle(id) { snap(); if (S.checked[id]) delete S.checked[id]; else S.checked[id] = 1; const c = counts(S.phase); UI.scrollTo = c.next; commit(); }
+function undo() { const h = S.hist.pop(); if (!h) return; S.checked = h.checked; S.branch = h.branch; S.match = h.match; S.phase = h.phase; S.logged = h.logged; UI.scrollTo = null; commit(true); }
+function go(p) { if (p < 0 || p >= PHASES.length) return; S.phase = p; UI.scrollTo = "top"; commit(); }
+function pickBranch(id) { snap(); S.branch = id; S.match = null; S.phase = PHASES.findIndex((p) => p.id === "correct"); UI.scrollTo = "top"; commit(); }
+function setMatch(m) { snap(); S.match = m; UI.scrollTo = null; commit(); }
+function nextShot() {
+  const keep = {}; Object.keys(S.checked).forEach((k) => { if (k.indexOf("setup.") === 0) keep[k] = 1; });
+  S.checked = keep; S.branch = null; S.match = null; S.hist = []; S.draft = { range: "", hold: "", impact: "", note: "" }; S.logged = false; S.shot += 1; S.phase = 1; UI.scrollTo = "top"; commit();
+}
+function newSession() {
+  const settings = S.settings, notes = S.notes, hide = S.hide; S = blank(); S.settings = settings; S.notes = notes; S.hide = hide; UI.confirmNew = false; UI.drawer = null; UI.scrollTo = "top"; commit();
+}
+function saveLog() {
+  const o = OUTS.find((x) => x.id === S.branch);
+  S.log.push({ n: S.shot, call: o ? o.label : "", match: S.match === "match" ? "matched call" : S.match === "no" ? "did not match call" : "", range: S.draft.range, hold: S.draft.hold, impact: S.draft.impact, note: S.draft.note, t: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) });
+  S.logged = true; commit();
+}
+function commit(keepScroll) { save(); render(); afterRender(keepScroll); }
+function afterRender(keep) {
+  if (keep) return;
+  const t = UI.scrollTo; UI.scrollTo = null; if (!t) return;
+  if (t === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const el = document.querySelector('[data-id="' + t + '"]');
+  if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+}
+
+// ---- render ----
+function itemHTML(b, badge, isNext) {
+  const on = !!S.checked[b.id];
+  const cls = "card item" + (on ? " done" : "") + (isNext && !on ? " next" : "") + (b.check ? " chk" : "") + (b.opt ? " opt" : "");
+  const bd = on ? "✓" : (b.check ? "✓" : badge);
+  const title = b.check ? '<div class="tag">CHECK</div><div class="body">' + esc(b.t) + "</div>" : (b.d ? '<div class="ttl">' + esc(b.t) + '</div><div class="det">' + esc(b.d) + "</div>" : '<div class="body">' + esc(b.t) + "</div>");
+  const src = b.src ? '<div class="src">' + esc(b.src) + "</div>" : "";
+  return '<button class="' + cls + '" data-act="tog" data-arg="' + b.id + '" data-id="' + b.id + '" aria-pressed="' + on + '"><span class="badge' + (b.check && !on ? " ring" : "") + '">' + bd + '</span><span class="txt">' + title + src + "</span></button>";
+}
+function faultHTML(i) {
+  const f = FAULTS[i]; const id = "f." + i; const on = !!S.checked[id];
+  return '<button class="card item opt fault' + (on ? " done" : "") + '" data-act="tog" data-arg="' + id + '" data-id="' + id + '"><span class="badge">' + (on ? "✓" : "!") + '</span><span class="txt"><div class="tag">FAULT TABLE</div><div class="ttl">' + esc(f[0]) + '</div><div class="det"><b>Cause.</b> ' + esc(f[1]) + '</div><div class="det"><b>Fix.</b> ' + esc(f[2]) + "</div></span></button>";
+}
+function render() {
+  const ph = PHASES[S.phase]; const c = counts(S.phase);
+  const total = PHASES.reduce((n, _, i) => n + counts(i).total, 0), done = PHASES.reduce((n, _, i) => n + counts(i).done, 0);
+  let h = "";
+  // header
+  h += '<div class="top"><div class="brand"><div><div class="eyebrow">EVE · SHOT ' + S.shot + "</div><div class=\"h1\">Shot process</div></div>";
+  h += '<div class="tools"><button class="pill' + (S.hide ? " on" : "") + '" data-act="hide">' + (S.hide ? "Show done" : "Hide done") + '</button><button class="pill" data-act="drawer" data-arg="faults">Reference</button></div></div>';
+  h += '<div class="chips">' + PHASES.map((p, i) => { const k = counts(i); const full = k.total > 0 && k.done >= k.total; return '<button class="chip' + (i === S.phase ? " cur" : "") + (full ? " full" : "") + '" data-act="go" data-arg="' + i + '" aria-label="' + esc(p.name) + '">' + (full && i !== S.phase ? "✓" : i + 1) + "</button>"; }).join("") + "</div>";
+  h += '<div class="phase"><div class="pn">Phase ' + (S.phase + 1) + " of " + PHASES.length + " · " + esc(ph.tag) + '</div><div class="pt">' + esc(ph.name) + '</div><div class="prog"><div class="bar"><i style="width:' + (c.total ? Math.round((c.done / c.total) * 100) : 0) + '%"></i></div><div class="pc">' + c.done + " of " + c.total + '</div></div><div class="all">Whole string: ' + done + " of " + total + " checks" + (storageOK ? "" : " · not saving on this device") + "</div></div></div>";
+  // body
+  h += '<div class="list">';
+  if (S.phase === 0) h += '<div class="info">This is a sequence, not a list of tips. Run it in the same order every time. Do this pre-check once per session, then rebuild to your recorded settings.</div>';
+  const steps = stepsFor(S.phase); let letter = 0; let anyVisible = false; let nextMarked = false;
+  steps.forEach((st) => {
+    let body = "";
+    st.blocks.forEach((b) => {
+      if (b.type === "item") {
+        const lt = b.check ? "" : LET[letter++ % 26];
+        if (S.hide && S.checked[b.id]) return;
+        const isNext = !nextMarked && !S.checked[b.id] && !b.opt; if (isNext) nextMarked = true;
+        body += itemHTML(b, lt, isNext);
+      } else if (b.type === "fault") { if (S.hide && S.checked["f." + b.i]) return; body += faultHTML(b.i); }
+      else if (b.type === "cue") body += '<div class="cue"><b>' + esc(b.who) + ".</b> " + esc(b.t) + "</div>";
+      else if (b.type === "info") body += '<div class="info">' + esc(b.t) + "</div>";
+      else if (b.type === "banner") body += '<div class="banner"><span class="bk">' + b.o.k + '</span><span class="bl">' + esc(b.o.label) + '</span><button class="pill" data-act="rebranch">Change</button></div>';
+      else if (b.type === "compare") body += '<div class="cmp" data-id="cmp"><div class="q">Does the impact match your call?</div><div class="two"><button class="big' + (S.match === "match" ? " sel" : "") + '" data-act="match" data-arg="match">Matched my call</button><button class="big' + (S.match === "no" ? " sel" : "") + '" data-act="match" data-arg="no">Didn’t match</button></div></div>';
+      else if (b.type === "pick") body += pickHTML();
+      else if (b.type === "log") body += logHTML();
+      else if (b.type === "nextshot") body += nextHTML();
+    });
+    if (body === "") return; anyVisible = true;
+    if (st.head) h += '<div class="step"><div class="sn">' + (st.head.n ? "STEP " + st.head.n : "") + '</div><div class="st">' + esc(st.head.title) + "</div>" + (st.head.purpose ? '<div class="sp">' + esc(st.head.purpose) + "</div>" : "") + "</div>";
+    h += body;
+  });
+  if (ph.branch) h += pickHTML();
+  if (S.hide && c.total > 0 && c.done >= c.total && !ph.branch && ph.id !== "correct") h += '<div class="info ok">Phase complete. Everything checked is hidden.</div>';
+  h += "</div>";
+  // bar
+  const nextName = S.phase < PHASES.length - 1 ? PHASES[S.phase + 1].name : "";
+  const complete = c.total > 0 && c.done >= c.total;
+  h += '<div class="bar-b"><button class="bb" data-act="go" data-arg="' + (S.phase - 1) + '"' + (S.phase === 0 ? " disabled" : "") + '>‹ Back</button><button class="bb" data-act="undo"' + (S.hist.length ? "" : " disabled") + ">Undo</button>";
+  h += S.phase < PHASES.length - 1 ? '<button class="bb pri' + (complete ? " pulse" : "") + '" data-act="go" data-arg="' + (S.phase + 1) + '">' + (complete ? "Next: " + esc(nextName) : "Skip ›") + "</button>" : '<button class="bb pri" data-act="nextshot">Next shot</button>';
+  h += "</div>";
+  if (UI.drawer) h += drawerHTML();
+  $app.innerHTML = h;
+}
+function pickHTML() {
+  if (PHASES[S.phase].id === "correct" && S.branch) return "";
+  return '<div class="pick" data-id="pick"><div class="q">What did you see?</div><div class="sub">Call the shot first. Then pick what happened.</div>' + OUTS.map((o) => '<button class="card item" data-act="branch" data-arg="' + o.id + '"><span class="badge">' + o.k + '</span><span class="txt"><div class="ttl">' + esc(o.label) + '</div><div class="det">' + esc(o.sub) + "</div></span></button>").join("") + "</div>";
+}
+function logHTML() {
+  const d = S.draft;
+  const f = (k, l, ph) => '<label class="fld"><span>' + l + '</span><input data-k="' + k + '" value="' + esc(d[k]) + '" placeholder="' + ph + '" autocomplete="off" autocapitalize="off"></label>';
+  const last = S.log.slice(-3).reverse().map((e) => '<div class="le"><b>#' + e.n + " · " + esc(e.call) + "</b> " + esc([e.range && e.range + " yd/m", e.hold && "hold " + e.hold, e.impact && "impact " + e.impact].filter(Boolean).join(" · ")) + (e.note ? " — " + esc(e.note) : "") + "</div>").join("");
+  return '<div class="card log">' + f("range", "Range", "e.g. 600") + f("hold", "Hold / dial", "e.g. 4.2 up, 0.6 R") + f("impact", "Impact", "e.g. 0.3 low-left") + f("note", "Note", "wind, call, what you changed") + '<button class="big' + (S.logged ? " sel" : "") + '" data-act="savelog">' + (S.logged ? "Logged — tap to log again" : "Save shot to log") + "</button>" + (last ? '<div class="les">' + last + "</div>" : "") + "</div>";
+}
+function nextHTML() {
+  return '<div class="end"><button class="big pri" data-act="nextshot">Next shot</button><div class="sub">Clears the per-shot steps. Pre-check stays done.</div><button class="big ghost" data-act="newask">' + (UI.confirmNew ? "Tap again to wipe this session" : "New session") + "</button></div>";
+}
+function drawerHTML() {
+  const tabs = [["faults", "Faults"], ["settings", "Settings"], ["log", "Log"], ["more", "Triangle · Dry-fire"]];
+  let b = "";
+  if (UI.tab === "faults") b = '<div class="sub">Use this table to diagnose what you see, rather than guessing at it.</div>' + FAULTS.map((f) => '<div class="card ref"><div class="ttl">' + esc(f[0]) + '</div><div class="det"><b>Likely cause.</b> ' + esc(f[1]) + '</div><div class="det"><b>Correction.</b> ' + esc(f[2]) + "</div></div>").join("");
+  if (UI.tab === "settings") b = '<div class="sub">Record these once you have a position that works, then rebuild to these numbers every time. A setting you cannot repeat is not a setting — it is an accident.</div><div class="card log">' + SETTINGS.map((s, i) => '<label class="fld"><span>' + esc(s) + '</span><input data-set="' + i + '" value="' + esc(S.settings[i] || "") + '" autocomplete="off"></label>').join("") + '<label class="fld"><span>Notes</span><textarea data-notes="1" rows="4">' + esc(S.notes) + '</textarea></label></div><div class="sub">' + esc(RIFLE) + "</div>";
+  if (UI.tab === "log") b = (S.log.length ? S.log.slice().reverse().map((e) => '<div class="card ref"><div class="ttl">Shot ' + e.n + " · " + esc(e.call) + " · " + esc(e.t) + '</div><div class="det">' + esc([e.match, e.range && "range " + e.range, e.hold && "hold " + e.hold, e.impact && "impact " + e.impact].filter(Boolean).join(" · ")) + "</div>" + (e.note ? '<div class="det">' + esc(e.note) + "</div>" : "") + "</div>").join("") + '<button class="big" data-act="copylog">Copy log as text</button>' : '<div class="sub">Nothing logged yet. Save a shot from the Correct &amp; log phase.</div>') + '<button class="big ghost" data-act="newask">' + (UI.confirmNew ? "Tap again to wipe this session" : "New session") + '</button><div class="sub">New session clears checks and the log. Your recorded settings and notes stay.</div>';
+  if (UI.tab === "more") b = '<div class="eyebrow">THE POSITIONAL TRIANGLE</div><div class="sub">Every position is judged against these three. They compete, so the goal is balance — not maximizing any one of them.</div>' + TRIANGLE.map((t) => '<div class="card ref"><div class="ttl">' + esc(t[0]) + '</div><div class="det">' + esc(t[2]) + '</div><div class="tag">MEASURED BY: ' + esc(t[1].toUpperCase()) + "</div></div>").join("") + '<div class="eyebrow" style="margin-top:18px">DRY-FIRE ASSIGNMENT</div><div class="sub">' + esc(DRY_NOTE) + "</div>" + DRY.map((t) => '<div class="card ref"><div class="tag">' + esc(t[0].toUpperCase()) + " · " + esc(t[1].toUpperCase()) + '</div><div class="det">' + esc(t[2]) + "</div></div>").join("") + '<div class="card ref"><div class="tag">STANDARD</div><div class="det">' + esc(DRY_STD) + "</div></div>";
+  return '<div class="drawer"><div class="dh"><div class="h1">Reference</div><button class="pill" data-act="close">Close</button></div><div class="tabs">' + tabs.map((t) => '<button class="chip wide' + (UI.tab === t[0] ? " cur" : "") + '" data-act="tab" data-arg="' + t[0] + '">' + t[1] + '</button>').join("") + '</div><div class="db">' + b + '<div class="src2">Source: ' + esc(SRC) + ". Personal card for Eve (6.5 CM). Ep 020 cues are labeled.</div></div></div>";
+}
+// ---- events ----
+$app.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-act]"); if (!t || t.disabled) return;
+  const a = t.dataset.act, g = t.dataset.arg;
+  if (a === "tog") toggle(g);
+  else if (a === "go") go(parseInt(g, 10));
+  else if (a === "undo") undo();
+  else if (a === "hide") { S.hide = !S.hide; commit(true); }
+  else if (a === "branch") pickBranch(g);
+  else if (a === "rebranch") { snap(); S.branch = null; S.match = null; S.phase = PHASES.findIndex((p) => p.branch); UI.scrollTo = "pick"; commit(); }
+  else if (a === "match") setMatch(g);
+  else if (a === "savelog") saveLog();
+  else if (a === "nextshot") nextShot();
+  else if (a === "newask") { if (UI.confirmNew) newSession(); else { UI.confirmNew = true; render(); setTimeout(() => { UI.confirmNew = false; render(); }, 4000); } }
+  else if (a === "drawer") { UI.drawer = true; UI.tab = g; render(); }
+  else if (a === "close") { UI.drawer = null; render(); }
+  else if (a === "tab") { UI.tab = g; render(); const db = document.querySelector(".db"); if (db) db.scrollTop = 0; }
+  else if (a === "copylog") { const txt = S.log.map((x) => "Shot " + x.n + " " + x.call + " | " + [x.match, x.range && "range " + x.range, x.hold && "hold " + x.hold, x.impact && "impact " + x.impact, x.note].filter(Boolean).join(" | ")).join("\n"); try { navigator.clipboard.writeText(txt); t.textContent = "Copied"; } catch (er) { t.textContent = "Copy not available"; } }
+});
+$app.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.dataset.k) { S.draft[t.dataset.k] = t.value; save(); }
+  else if (t.dataset.set !== undefined) { S.settings[t.dataset.set] = t.value; save(); }
+  else if (t.dataset.notes) { S.notes = t.value; save(); }
+});
+render(); afterRender(false);
+
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () { /* offline cache unavailable; app still works online */ });
+  });
+}
+</script>
+</body></html>

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Eve Shot Process",
+  "short_name": "Eve",
+  "description": "Eve shooter checklist as a tap-through shot process, from emplacing the rifle to the shot call.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0b0b0c",
+  "background_color": "#0b0b0c",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
