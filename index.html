@@ -87,6 +87,7 @@ input:focus,textarea:focus{outline:2px solid #fff6;border-color:transparent}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 8px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px;border-bottom:1px solid var(--line)}
 .db{flex:1;overflow:auto;padding:10px 14px calc(30px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.news .det{margin-top:6px}
 .src2{font-size:12px;color:var(--tx3);margin:24px 4px 0;line-height:1.4}
 
 </style></head><body><div id="app"></div>
@@ -121,7 +122,7 @@ const PHASES = [
         items: [
           "Deploy the bipod and set leg height for the terrain and the angle to the target.",
           "Ground the rifle pointed at the target so the bore establishes the line of the position.",
-          "Set the rear bag under the buttstock so the rifle is supported front and rear before you get behind it.",
+          "Place the rear bag within reach, near the buttstock. Don’t set the rifle’s height with it yet.",
           "Confirm the scope is level and the objective is clear of grass, brush, and berm."],
         check: "The rifle holds the aim on its own before you touch it." }] },
   { id: "build", name: "Build position", tag: "Steps 3–4",
@@ -134,6 +135,8 @@ const PHASES = [
           "Decide on your pressure and commit to it. Take the slack out of the bipod legs and load the rifle into the target. Different load produces a different point of aim and point of impact, so pick one pressure, repeat it on every shot, and record it.",
           "Place the elbows to support the structure, roughly under the rifle. Wide enough to be stable, consistent enough to be repeatable.",
           "Set the head. The cheek rest is where the head rests. The jaw weld is the reference point you return to on every shot. If the jaw weld moves, the eye moves, and the position is no longer the same position.",
+          ["Hold the buttstock at your shoulder height, then slide the rear bag in to fill the gap underneath. The bag fills the space; it doesn’t set your height.",
+           "Don’t squeeze a big bag to force elevation. It breaks your shoulder connection and causes vertical stringing."],
           "Support hand maintains contact with the buttstock and manages the rear bag, filling the negative space between the stock and the ground."],
         cues: [["Phil, Ep 020", "Square up first, and get the stock “high in the medial, as medial as you can.”"],
                ["John, Ep 020", "A good positive rifle-to-shoulder connection, and a little rearward pull into the shoulder."]],
@@ -248,6 +251,15 @@ const MISS_ITEMS = [
   ["Recheck natural point of aim", "After the bolt cycle, before the next shot.", "Step 10"]
 ];
 
+// Changelog, newest first. Shown in Reference > What's new.
+const CHANGELOG = [
+  { v: "1.1", date: "Dec 17, 2026", items: [
+    "Emplace rifle, Step 2, item G: the rear bag is now placed within reach, near the buttstock. You no longer set the rifle’s height with it before you get behind the rifle.",
+    "Build position, Step 3: new item G, right after setting your head and just before the support-hand item. Hold the buttstock at your shoulder height, then slide the rear bag in to fill the gap underneath. The bag fills the space; it doesn’t set your height.",
+    "New item G carries a caution: don’t squeeze a big bag to force elevation. It breaks your shoulder connection and causes vertical stringing.",
+    "Added this What’s new list under Reference."
+  ] }
+];
 const KEY = "eve-checklist-v1";
 const $app = document.getElementById("app");
 let storageOK = true;
@@ -416,12 +428,13 @@ function nextHTML() {
   return '<div class="end"><button class="big pri" data-act="nextshot">Next shot</button><div class="sub">Clears the per-shot steps. Pre-check stays done.</div><button class="big ghost" data-act="newask">' + (UI.confirmNew ? "Tap again to wipe this session" : "New session") + "</button></div>";
 }
 function drawerHTML() {
-  const tabs = [["faults", "Faults"], ["settings", "Settings"], ["log", "Log"], ["more", "Triangle · Dry-fire"]];
+  const tabs = [["faults", "Faults"], ["settings", "Settings"], ["log", "Log"], ["more", "Triangle · Dry-fire"], ["news", "What’s new"]];
   let b = "";
   if (UI.tab === "faults") b = '<div class="sub">Use this table to diagnose what you see, rather than guessing at it.</div>' + FAULTS.map((f) => '<div class="card ref"><div class="ttl">' + esc(f[0]) + '</div><div class="det"><b>Likely cause.</b> ' + esc(f[1]) + '</div><div class="det"><b>Correction.</b> ' + esc(f[2]) + "</div></div>").join("");
   if (UI.tab === "settings") b = '<div class="sub">Record these once you have a position that works, then rebuild to these numbers every time. A setting you cannot repeat is not a setting — it is an accident.</div><div class="card log">' + SETTINGS.map((s, i) => '<label class="fld"><span>' + esc(s) + '</span><input data-set="' + i + '" value="' + esc(S.settings[i] || "") + '" autocomplete="off"></label>').join("") + '<label class="fld"><span>Notes</span><textarea data-notes="1" rows="4">' + esc(S.notes) + '</textarea></label></div><div class="sub">' + esc(RIFLE) + "</div>";
   if (UI.tab === "log") b = (S.log.length ? S.log.slice().reverse().map((e) => '<div class="card ref"><div class="ttl">Shot ' + e.n + " · " + esc(e.call) + " · " + esc(e.t) + '</div><div class="det">' + esc([e.match, e.range && "range " + e.range, e.hold && "hold " + e.hold, e.impact && "impact " + e.impact].filter(Boolean).join(" · ")) + "</div>" + (e.note ? '<div class="det">' + esc(e.note) + "</div>" : "") + "</div>").join("") + '<button class="big" data-act="copylog">Copy log as text</button>' : '<div class="sub">Nothing logged yet. Save a shot from the Correct &amp; log phase.</div>') + '<button class="big ghost" data-act="newask">' + (UI.confirmNew ? "Tap again to wipe this session" : "New session") + '</button><div class="sub">New session clears checks and the log. Your recorded settings and notes stay.</div>';
   if (UI.tab === "more") b = '<div class="eyebrow">THE POSITIONAL TRIANGLE</div><div class="sub">Every position is judged against these three. They compete, so the goal is balance — not maximizing any one of them.</div>' + TRIANGLE.map((t) => '<div class="card ref"><div class="ttl">' + esc(t[0]) + '</div><div class="det">' + esc(t[2]) + '</div><div class="tag">MEASURED BY: ' + esc(t[1].toUpperCase()) + "</div></div>").join("") + '<div class="eyebrow" style="margin-top:18px">DRY-FIRE ASSIGNMENT</div><div class="sub">' + esc(DRY_NOTE) + "</div>" + DRY.map((t) => '<div class="card ref"><div class="tag">' + esc(t[0].toUpperCase()) + " · " + esc(t[1].toUpperCase()) + '</div><div class="det">' + esc(t[2]) + "</div></div>").join("") + '<div class="card ref"><div class="tag">STANDARD</div><div class="det">' + esc(DRY_STD) + "</div></div>";
+  if (UI.tab === "news") b = '<div class="sub">Changes to the Eve shot process app.</div>' + CHANGELOG.map((e) => '<div class="card ref news"><div class="txt"><div class="tag">VERSION ' + esc(e.v) + ' · ' + esc(e.date.toUpperCase()) + '</div>' + e.items.map((t) => '<div class="det">• ' + esc(t) + "</div>").join("") + "</div></div>").join("");
   return '<div class="drawer"><div class="dh"><div class="h1">Reference</div><button class="pill" data-act="close">Close</button></div><div class="tabs">' + tabs.map((t) => '<button class="chip wide' + (UI.tab === t[0] ? " cur" : "") + '" data-act="tab" data-arg="' + t[0] + '">' + t[1] + '</button>').join("") + '</div><div class="db">' + b + '<div class="src2">Source: ' + esc(SRC) + ". Personal card for Eve (6.5 CM). Ep 020 cues are labeled.</div></div></div>";
 }
 // ---- events ----

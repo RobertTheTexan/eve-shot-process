@@ -1,5 +1,5 @@
 // Eve Shot Process — offline service worker. Bump VERSION when any file changes.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "eve-shot-process-" + VERSION;
 const PRECACHE = [
   "./",
